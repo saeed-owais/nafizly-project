@@ -1,0 +1,268 @@
+<header class="left-0 right-0 z-50"
+    [class]="isScrolled() || isXlScreen() ? 'fixed top-0 animate-[slide-down-navbar_0.4s_ease-out_forwards]' : 'absolute top-[40px]'">
+
+    <!-- Main Navbar Bar -->
+    <div class="mx-auto transition-all duration-300" [class]="isScrolled() || isXlScreen() ? 'px-0 ' : 'px-4 '">
+        <div class="bg-white rounded-3xl px-7 2xl:px-[50px] flex  transition-all duration-300"
+            [class]="isScrolled() || isXlScreen() ? 'rounded-none ' : ''">
+
+            <!-- Logo -->
+            <a routerLink="/" class="shrink-0 py-[25px]  md:py-[30px] m-0 2xl:me-[100px]" (click)="closeMobileMenu()">
+                <img src="assets/images/logo-1.png" alt="SalePush" class="h-[40px] ">
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex  2xl:me-[18px] justify-center 2xl:justify-start flex-1 2xl:flex-0">
+                <ul class="flex items-center ">
+                    @for (link of navLinks; track link.path) {
+                    <li class="lg:mx-2 xl:mx-4 py-[25px] md:py-[30px] flex items-center gap-1">
+                        <a [routerLink]="link.path" routerLinkActive="active-link"
+                            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                            class="group relative  text-[14px] 2xl:text-[17px] font-medium text-black rounded-lg transition-colors pb-1">
+                            {{ link.label }}
+                            <!-- Underline -->
+                            <span
+                                class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        @if (link.hasDropdown) {
+                        <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                        }
+                    </li>
+                    }
+                </ul>
+            </nav>
+
+            <!-- Right Section: Splitter + Phone + Search + Hamburger -->
+            <div class="flex items-center gap-3 lg:gap-8 ml-auto">
+
+                <!-- Vertical Splitter + Phone (desktop only) -->
+                <div class="hidden xl:flex items-center gap-8">
+                    <!-- Vertical Divider -->
+                    <div class="w-[1px] h-[40px] bg-gray-200"></div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-[46px] h-[46px] rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="cursor-pointer hover:scale-125 transition-all duration-300"
+                                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 314.189 314.189"
+                                style="enable-background:new 0 0 314.189 314.189;" xml:space="preserve">
+                                <path style="fill:#FCB043;"
+                                    d="M221.716,261.335c-5.282-9.253-10.68-18.47-16.15-27.607c-12.192-20.372-40.404-24.265-57.102-7.387 c-4.367,4.414-7.593,8.983-9.788,12.59c-2.422,3.981-7.369,5.659-11.695,3.927c-73.744-29.531-75.297-87.366-72.446-111.263 c0.658-5.511,5.815-9.425,11.255-8.324c8.785,1.777,16.359,1.86,22.861,0.841c19.347-3.032,28.545-25.637,17.152-41.564 c-11.349-15.867-21.487-29.67-29.77-40.782C65.13,27.138,43.058,26.934,32.252,41.634C10.883,70.703-1.276,106.957,0.107,146.114 c3.088,87.465,74.854,158.349,162.347,160.434c14.082,0.336,27.776-1.082,40.884-4.048 C221.751,298.333,231.074,277.731,221.716,261.335z">
+                                </path>
+                                <g>
+                                    <path style="fill:#E2791B;"
+                                        d="M99.305,94.91L99.305,94.91c-2.556,1.89-6.16,1.349-8.05-1.208L63.676,56.387  c-1.889-2.556-1.349-6.16,1.208-8.05l0,0c2.556-1.889,6.161-1.349,8.05,1.208l27.579,37.315  C102.402,89.417,101.862,93.021,99.305,94.91z">
+                                    </path>
+                                    <path style="fill:#E2791B;"
+                                        d="M215.563,279.149L215.563,279.149c-2.753,1.59-6.273,0.646-7.862-2.106l-23.2-40.185  c-1.59-2.752-0.646-6.272,2.106-7.862l0,0c2.753-1.589,6.273-0.646,7.862,2.106l23.201,40.185  C219.258,274.039,218.315,277.56,215.563,279.149z">
+                                    </path>
+                                </g>
+                                <path style="fill:#DEF2FC;"
+                                    d="M314.189,88.673c0-46.519-39.175-83.888-86.334-80.915c-41.381,2.608-74.569,37.02-75.791,78.464 c-1.187,40.233,26.946,74.112,64.617,81.865l2.424,23.972c0.472,4.66,6.695,5.887,8.898,1.754l13.041-24.45 C282.099,165.373,314.189,130.775,314.189,88.673z">
+                                </path>
+                                <g>
+                                    <circle style="fill:#403A46;" cx="203.766" cy="114.044" r="5.97"></circle>
+                                    <circle style="fill:#403A46;" cx="233.055" cy="114.044" r="5.969"></circle>
+                                    <circle style="fill:#403A46;" cx="262.845" cy="114.044" r="5.969"></circle>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col ms-4">
+                            <span class="text-[15px] mb-1.5 text-gray-400 leading-none">Call us 24/7:</span>
+                            <a href="tel:88002563123"
+                                class="text-[16px] 2xl:text-[20px] font-bold text-dark hover:text-primary transition-colors whitespace-nowrap">
+                                8 800 2563 123
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Button -->
+                <div>
+                    <button (click)="toggleSearch()"
+                        class="w-[50px] h-[50px] rounded-full bg-dark flex items-center justify-center hover:bg-primary-dark transition-colors cursor-pointer border-none">
+                        <svg class="w-[25px] h-[20px] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Hamburger Menu (2 bars with hover swap) -->
+                <button (click)="toggleMobileMenu()"
+                    class="group w-[42px] h-[42px] flex flex-col items-end justify-center gap-[7px] cursor-pointer bg-transparent border-none p-2"
+                    aria-label="Toggle menu">
+                    <span
+                        class="block h-[2.5px] bg-dark rounded-full transition-all duration-300 w-8 group-hover:w-6"></span>
+                    <span
+                        class="block h-[2.5px] bg-dark rounded-full transition-all duration-300 w-6 group-hover:w-8"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    @if (isSearchOpen()) {
+    <div class="absolute top-full left-0 right-0 mt-2 px-4 lg:px-6">
+        <div class="max-w-[1250px] mx-auto">
+            <div class="bg-white rounded-xl shadow-xl p-4 flex items-center gap-3">
+                <svg class="w-5 h-5 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Search..."
+                    class="flex-1 border-none outline-none bg-transparent text-base text-dark placeholder:text-gray-400">
+                <button (click)="toggleSearch()"
+                    class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors cursor-pointer bg-transparent border-none">
+                    <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</header>
+
+<!-- Side Drawer Overlay -->
+@if (isMobileMenuOpen()) {
+<div class="fixed inset-0 bg-black/50 z-[998] transition-opacity" (click)="closeMobileMenu()"></div>
+}
+
+<!-- Side Drawer Menu -->
+<aside
+    class="fixed top-0 left-0 h-full w-[420px] max-w-[85vw] bg-white z-[999] shadow-2xl transition-transform duration-400 overflow-y-auto"
+    [style.transform]="isMobileMenuOpen() ? 'translateX(0)' : 'translateX(-100%)'">
+
+    <!-- Close Button -->
+    <div class="flex justify-end p-6 pb-2">
+        <button (click)="closeMobileMenu()"
+            class="w-9 h-9 flex items-center justify-center cursor-pointer bg-transparent border-none hover:opacity-70 transition-opacity">
+            <svg class="w-7 h-7 text-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="px-6 mb-6">
+        <div class="flex border border-gray-200 rounded-lg overflow-hidden">
+            <input type="text" placeholder="Enter Keywords..."
+                class="flex-1 px-4 py-3 text-sm border-none outline-none bg-transparent placeholder:text-gray-400">
+            <button
+                class="w-12 bg-accent flex items-center justify-center border-none cursor-pointer hover:opacity-90 transition-opacity">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="px-6">
+        @for (link of navLinks; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="!text-primary"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            class="flex items-center justify-between text-[16px] font-semibold text-dark py-4 border-b border-gray-100 transition-colors hover:text-primary"
+            (click)="closeMobileMenu()">
+            {{ link.label }}
+            @if (link.hasDropdown) {
+            <svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 10l5 5 5-5z" />
+            </svg>
+            }
+        </a>
+        }
+    </nav>
+
+    <!-- Contact Us Section -->
+    <div class="px-6 mt-8">
+        <h4 class="font-heading text-xl font-bold text-dark mb-5">Contact Us</h4>
+
+        <div class="flex flex-col gap-5">
+            <!-- Address -->
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-dark flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                    </svg>
+                </div>
+                <span class="text-[15px] text-gray-600 leading-relaxed">27 Division St, New York, United States</span>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-dark flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                </div>
+                <a href="mailto:Salebot7iquid@gmail.com"
+                    class="text-[15px] text-gray-600 hover:text-primary transition-colors">
+                    Salebot7iquid&#64;gmail.com
+                </a>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-dark flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                    </svg>
+                </div>
+                <span class="text-[15px] text-gray-600">
+                    Call Us: <a href="tel:88002563123" class="text-primary font-semibold hover:underline">8 800 2563
+                        123</a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="px-6 mt-8 mb-8">
+        <div class="flex gap-3">
+            <a href="#"
+                class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-primary hover:border-primary hover:text-white transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+            </a>
+            <a href="#"
+                class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-primary hover:border-primary hover:text-white transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                </svg>
+            </a>
+            <a href="#"
+                class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-primary hover:border-primary hover:text-white transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                </svg>
+            </a>
+            <a href="#"
+                class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-primary hover:border-primary hover:text-white transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.55 3.67-.53.36-1 .54-1.42.53-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.41-1.41-.87.03-.24.37-.49 1.02-.75 3.97-1.73 6.62-2.87 7.94-3.44 3.79-1.58 4.58-1.85 5.09-1.86.11 0 .37.03.53.14.14.1.18.23.2.33.02.1.04.31.02.49z" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</aside>

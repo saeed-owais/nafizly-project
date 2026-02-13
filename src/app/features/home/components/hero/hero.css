@@ -1,0 +1,4 @@
+/* Hero — only for host display */
+:host {
+    display: block;
+}
